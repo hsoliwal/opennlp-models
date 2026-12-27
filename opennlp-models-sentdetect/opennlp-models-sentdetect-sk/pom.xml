@@ -23,16 +23,16 @@ under the License.
   <parent> 
     <groupId>org.apache.opennlp</groupId>  
     <artifactId>opennlp-models-sentdetect</artifactId>  
-    <version>1.3.1-SNAPSHOT</version>
+    <version>1.4.0-SNAPSHOT</version>
   </parent>  
   <name>Apache OpenNLP Models :: Sent-Detect :: Slovak</name>  
   <artifactId>opennlp-models-sentdetect-sk</artifactId>  
   <properties> 
     <dist.base>${asf.dist.base}</dist.base>  
-    <model.family>ud-models-1.3</model.family>
-    <model.name>opennlp-sk-ud-snk-sentence-1.3-2.5.4.bin</model.name>
-    <model.version>2.5.4</model.version>
-    <model.sha256>8238ae83453a0ed26353ce1d24ec90759b22a37e0bb2c66f7791ac4b96f36f3c</model.sha256>
+    <model.family>ud-models-1.4</model.family>
+    <model.name>opennlp-sk-ud-snk-sentence-1.4-3.0.1.bin</model.name>
+    <model.version>3.0.1</model.version>
+    <model.sha256>87434091b5e39d75bd5b71b3e5cc58eccbf19e1ff84a3113099aa1a0ba2398cb</model.sha256>
     <model.language>sk</model.language> 
   </properties>  
   <build> 
@@ -42,6 +42,7 @@ under the License.
         <filtering>true</filtering>  
         <includes> 
           <include>**/model.properties</include> 
+          <include>META-INF/opennlp/models.properties</include>
         </includes> 
       </resource>  
       <resource> 
