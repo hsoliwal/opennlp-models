@@ -24,7 +24,7 @@ under the License.
     <parent>
         <groupId>org.apache.opennlp</groupId>
         <artifactId>opennlp-models-sentdetect</artifactId>
-        <version>1.3.1-SNAPSHOT</version>
+        <version>1.4.1-SNAPSHOT</version>
     </parent>
 
     <artifactId>opennlp-models-sentdetect-en</artifactId>
@@ -33,10 +33,10 @@ under the License.
 
     <properties>
         <dist.base>${asf.dist.base}</dist.base>
-        <model.family>ud-models-1.3</model.family>
-        <model.name>opennlp-en-ud-ewt-sentence-1.3-2.5.4.bin</model.name>
-        <model.version>2.5.4</model.version>
-        <model.sha256>4de58d12b09421003c8b1ba13e8b58ec533b28e1f22a65272119dc0993d333e8</model.sha256>
+        <model.family>ud-models-1.4</model.family>
+        <model.name>opennlp-en-ud-ewt-sentence-1.4-3.0.1.bin</model.name>
+        <model.version>3.0.1</model.version>
+        <model.sha256>688eaf22d112f3d96eb687e8f48efbb84a15079255f069f93e0430f61649f932</model.sha256>
         <model.language>en</model.language>
     </properties>
 
@@ -47,6 +47,7 @@ under the License.
                 <filtering>true</filtering>
                 <includes>
                     <include>**/model.properties</include>
+                    <include>META-INF/opennlp/models.properties</include>
                 </includes>
             </resource>
             <resource>

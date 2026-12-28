@@ -24,7 +24,7 @@ under the License.
     <parent>
         <groupId>org.apache.opennlp</groupId>
         <artifactId>opennlp-models-lemmatizer</artifactId>
-        <version>1.3.1-SNAPSHOT</version>
+        <version>1.4.1-SNAPSHOT</version>
     </parent>
 
     <name>Apache OpenNLP Models :: Lemmatizer :: Armenian</name>
@@ -32,10 +32,10 @@ under the License.
 
     <properties>
         <dist.base>${asf.dist.base}</dist.base>
-        <model.family>ud-models-1.3</model.family>
-        <model.name>opennlp-hy-ud-bsut-lemmas-1.3-2.5.4.bin</model.name>
-        <model.version>2.5.4</model.version>
-        <model.sha256>760bb5fef092931b8f4650c7babeda1d3cfb7f4aff71fd2325c7aa9742f51741</model.sha256>
+        <model.family>ud-models-1.4</model.family>
+        <model.name>opennlp-hy-ud-bsut-lemmas-1.4-3.0.1.bin</model.name>
+        <model.version>3.0.1</model.version>
+        <model.sha256>32b4403ea882b8863fac3ddb9d62582e1e0a453dc5d8a1126a3865a5c6204cee</model.sha256>
         <model.language>hy</model.language>
     </properties>
 
@@ -46,6 +46,7 @@ under the License.
                 <filtering>true</filtering>
                 <includes>
                     <include>**/model.properties</include>
+                    <include>META-INF/opennlp/models.properties</include>
                 </includes>
             </resource>
             <resource>
