@@ -91,7 +91,7 @@ With release 1.4, we provide **Tokenizer**, **Sentence Detector**, **Part-of-Spe
 These models are compatible with OpenNLP `>= 3.0.0`. Further details are available at the [OpenNLP Models](https://opennlp.apache.org/models.html) 
 page and in the [CHANGELOG](https://dist.apache.org/repos/dist/release/opennlp/models/ud-models-1.4/CHANGES).
 
-In addition, we provide a **Language Detector**, which is able to detect 103 languages in ISO 693-3 standard. 
+In addition, we provide a **Language Detector**, which is able to detect 103 languages in ISO 639-3 standard.
 Works well with longer texts that have at least 2 sentences or more from the same language. 
 
 It is compatible with OpenNLP `>= 1.8.3`. Model details are available [here](https://downloads.apache.org/opennlp/models/langdetect/1.8.3/).
@@ -157,10 +157,47 @@ See "Models in shaded jars" in the OpenNLP manual for details and for model jars
 For more details please check our [documentation](https://opennlp.apache.org/docs/)
 
 
+### Building model artifacts versus training
+
+The [root POM](pom.xml) requires JDK 21 or later and Maven 3.9.11 or later.
+From the repository root, build and run the configured verification steps with:
+
+```sh
+mvn clean verify
+```
+
+This packages existing model binaries; it does not run `ud-train.sh` or train
+new models. Model modules activate the download plugin during
+`generate-resources`, download to their `target/models` directories, verify the
+configured `model.sha256`, and add that directory as a resource for packaging.
+For examples of the actual download coordinates, see the
+[English tokenizer POM](opennlp-models-tokenizer/opennlp-models-tokenizer-en/pom.xml)
+and [language detector POM](opennlp-models-langdetect/pom.xml).
+A fresh build needs network access to dependency repositories and model hosts.
+
+The [model test module](opennlp-models-test/pom.xml) invokes `ModelValidator`
+during `verify`. The current [validator implementation](opennlp-models-test/src/main/java/org/apache/opennlp/ModelValidator.java)
+compares the expected and discovered counts, validates the index in every
+model JAR, and checks every expected model name. The index records the language
+and SHA-256 for each model file. A passing run establishes these packaging
+checks. Evaluate models independently on representative application data.
+Checksum verification establishes binary identity against the supplied
+reference. See the upstream model compatibility guidance above.
+
+Keep the repository's [LICENSE](LICENSE) and [NOTICE](NOTICE) with applicable
+distributions. Before downloading training treebanks or redistributing trained
+models, also inspect the terms and attribution supplied with each selected
+corpus and model; the repository license alone is not evidence of permission
+for every external dataset.
+
 ### Training Models
 
 All released _sentence detection_, _tokenization_, _lemmatizer_, and _POS tagging_ models were and can be trained via the `ud-train.sh` script.
-It is located in the _opennlp-models-training-ud_ directory in this repository. 
+Its source is
+[`opennlp-models-training/opennlp-models-training-ud/src/main/resources/ud-train.sh`](opennlp-models-training/opennlp-models-training-ud/src/main/resources/ud-train.sh).
+The relative paths in the script assume the prepared training working directory;
+check `TRAIN_HOME`, `OPENNLP_HOME`, `UD_HOME`, and the adjacent configuration
+before invoking it.
 
 #### Preparing the environment
 
@@ -243,3 +280,8 @@ The release process and the steps to verify a reproducible build are described i
 The Apache OpenNLP project is developed by volunteers and is always looking for new contributors to work on all parts of the project. Every contribution is welcome and needed to make it better. A contribution can be anything from a small documentation typo fix to a new component.
 
 If you would like to get involved please follow the instructions [here](https://github.com/apache/opennlp/blob/main/.github/CONTRIBUTING.md)
+
+## Practical workflows in this fork
+
+See the [practical workflow guide](docs/FORK_WORKFLOWS.md) for source navigation,
+focused commands, a worked example, and troubleshooting.
