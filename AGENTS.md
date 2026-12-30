@@ -1,3 +1,5 @@
+<!-- SPDX-FileCopyrightText: 2026 Hitesh Soliwal and Contributors to the Synexia Project -->
+<!-- SPDX-License-Identifier: Apache-2.0 -->
 # Start here: M3 and MOP in one page (owner, 2026-12-20)
 <!-- MOP-SIMPLE-CORE-PREAMBLE-2026-12-20-1 -->
 <!-- MOP-ONE-SCOPE-PER-LLM-PASS-2026-12-20-1 -->
