@@ -24,15 +24,29 @@ under the License.
     <parent>
         <groupId>org.apache.opennlp</groupId>
         <artifactId>opennlp-models</artifactId>
-        <version>1.3.1-SNAPSHOT</version>
+        <version>1.4.1-SNAPSHOT</version>
     </parent>
 
     <artifactId>opennlp-models-tokenizer</artifactId>
     <name>Apache OpenNLP Models :: Tokenizer</name>
     <packaging>pom</packaging>
 
+    <build>
+        <plugins>
+            <plugin>
+                <!-- Appends the citation of the UD training data to the NOTICE of each model jar -->
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-remote-resources-plugin</artifactId>
+                <configuration>
+                    <appendedResourcesDirectory>${project.basedir}/../../src/main/appended-resources</appendedResourcesDirectory>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
     <modules>
         <module>opennlp-models-tokenizer-af</module>
+        <module>opennlp-models-tokenizer-ar</module>
         <module>opennlp-models-tokenizer-bg</module>
         <module>opennlp-models-tokenizer-ca</module>
         <module>opennlp-models-tokenizer-cs</module>
@@ -47,11 +61,13 @@ under the License.
         <module>opennlp-models-tokenizer-fi</module>
         <module>opennlp-models-tokenizer-fr</module>
         <module>opennlp-models-tokenizer-ga</module>
+        <module>opennlp-models-tokenizer-hi</module>
         <module>opennlp-models-tokenizer-hr</module>
         <module>opennlp-models-tokenizer-hy</module>
         <module>opennlp-models-tokenizer-id</module>
         <module>opennlp-models-tokenizer-is</module>
         <module>opennlp-models-tokenizer-it</module>
+        <module>opennlp-models-tokenizer-ja</module>
         <module>opennlp-models-tokenizer-ka</module>
         <module>opennlp-models-tokenizer-kk</module>
         <module>opennlp-models-tokenizer-ko</module>
@@ -68,7 +84,7 @@ under the License.
         <module>opennlp-models-tokenizer-sv</module>
         <module>opennlp-models-tokenizer-tr</module>
         <module>opennlp-models-tokenizer-uk</module>
+        <module>opennlp-models-tokenizer-ur</module>
     </modules>
-
 
 </project>

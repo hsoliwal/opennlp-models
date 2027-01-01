@@ -19,11 +19,11 @@ Welcome to Apache OpenNLP Models!
 ===========
 
 [![GitHub license](https://img.shields.io/badge/license-Apache%202-blue.svg)](https://raw.githubusercontent.com/apache/opennlp-models/main/LICENSE)
-[![Maven Central](https://maven-badges.herokuapp.com/maven-central/org.apache.opennlp/opennlp-models/badge.svg)](https://maven-badges.herokuapp.com/maven-central/org.apache.opennlp/opennlp-models)
 [![Build Status](https://github.com/apache/opennlp-models/workflows/Java%20CI/badge.svg)](https://github.com/apache/opennlp-models/actions)
 [![Contributors](https://img.shields.io/github/contributors/apache/opennlp-models)](https://github.com/apache/opennlp-models/graphs/contributors)
 [![GitHub pull requests](https://img.shields.io/github/issues-pr-raw/apache/opennlp-models.svg)](https://github.com/apache/opennlp-models/pulls)
 [![Stack Overflow](https://img.shields.io/badge/stack%20overflow-opennlp-f1eefe.svg)](https://stackoverflow.com/questions/tagged/opennlp)
+<!-- [![Maven Central](https://img.shields.io/maven-central/v/org.apache.opennlp/opennlp-models)](https://img.shields.io/maven-central/v/org.apache.opennlp/opennlp-models) -->
 
 The Apache OpenNLP library provides binary models for processing of natural language text. 
 This repository is intended for the distribution of model files as a Maven artifacts.
@@ -45,9 +45,10 @@ You can also follow our [mailing lists](https://opennlp.apache.org/mailing-lists
 
 ## Overview
 
-We provide **Tokenizer**, **Sentence Detector** and **Part-of-Speech Tagger** models for the following 36 languages:
+With release 1.4, we provide **Tokenizer**, **Sentence Detector**, **Part-of-Speech Tagger**, and **Lemmatizer** models for the following 40 natural languages each:
 
    - Afrikaans
+   - Arabic
    - Armenian
    - Basque
    - Bulgarian
@@ -63,10 +64,12 @@ We provide **Tokenizer**, **Sentence Detector** and **Part-of-Speech Tagger** mo
    - Georgian
    - German
    - Greek
+   - Hindi
    - Icelandic
    - Indonesian
    - Irish
    - Italian
+   - Japanese
    - Kazakh
    - Korean
    - Latvian
@@ -83,9 +86,10 @@ We provide **Tokenizer**, **Sentence Detector** and **Part-of-Speech Tagger** mo
    - Swedish
    - Turkish
    - Ukrainian
+   - Urdu
 
-These models are compatible with OpenNLP `>= 1.0.0`. Further details are available at the [OpenNLP Models](https://opennlp.apache.org/models.html) 
-page and in the [CHANGELOG](https://dist.apache.org/repos/dist/release/opennlp/models/ud-models-1.3/CHANGES).
+These models are compatible with OpenNLP `>= 3.0.0`. Further details are available at the [OpenNLP Models](https://opennlp.apache.org/models.html) 
+page and in the [CHANGELOG](https://dist.apache.org/repos/dist/release/opennlp/models/ud-models-1.4/CHANGES).
 
 In addition, we provide a **Language Detector**, which is able to detect 103 languages in ISO 639-3 standard.
 Works well with longer texts that have at least 2 sentences or more from the same language. 
@@ -111,7 +115,7 @@ You can import UD-based model artifacts directly via Maven, SBT or Gradle, for i
 </dependency>
 ```
 
-for all **36** supported languages, listed on the Apache OpenNLP [Model page](https://opennlp.apache.org/models.html).
+for all **40** supported languages, listed on the Apache OpenNLP [Model page](https://opennlp.apache.org/models.html).
 
 The broader langdetect model can be referenced like this:   
 
@@ -135,12 +139,27 @@ libraryDependencies += "org.apache.opennlp" % "opennlp-models-langdetect" % "${o
 compile group: "org.apache.opennlp", name: "opennlp-models-langdetect", version: "${opennlp.version}"
 ```
 
+### Using Models in shaded Jars
+
+Every model jar lists its models in an index at `META-INF/opennlp/models.properties`, which OpenNLP uses to find the models
+on the classpath. If you shade several model jars into one jar (uber or fat jar), append these files instead of keeping only one,
+otherwise only the models of one jar are found. With the `maven-shade-plugin`:
+
+```
+<transformer implementation="org.apache.maven.plugins.shade.resource.AppendingTransformer">
+    <resource>META-INF/opennlp/models.properties</resource>
+</transformer>
+```
+
+With Gradle Shadow, use `append("META-INF/opennlp/models.properties")`; with sbt-assembly, `MergeStrategy.concat` for this path.
+See "Models in shaded jars" in the OpenNLP manual for details and for model jars without an index.
+
 For more details please check our [documentation](https://opennlp.apache.org/docs/)
 
 
 ### Building model artifacts versus training
 
-The [root POM](pom.xml) requires JDK 17 or later and Maven 3.6.3 or later.
+The [root POM](pom.xml) requires JDK 21 or later and Maven 3.9.11 or later.
 From the repository root, build and run the configured verification steps with:
 
 ```sh
@@ -158,12 +177,12 @@ A fresh build needs network access to dependency repositories and model hosts.
 
 The [model test module](opennlp-models-test/pom.xml) invokes `ModelValidator`
 during `verify`. The current [validator implementation](opennlp-models-test/src/main/java/org/apache/opennlp/ModelValidator.java)
-compares the expected model count with the discovered model JAR count, then
-returns after the first matching expected model. A successful run therefore
-does not establish that every listed model is present in the generated JARs.
-These are packaging checks, not accuracy evaluations or a substitute for
-evaluating models on your own data. Checksum verification
-likewise checks the expected binary content, not model quality.
+compares the expected and discovered counts, validates the index in every
+model JAR, and checks every expected model name. The index records the language
+and SHA-256 for each model file. A passing run establishes these packaging
+checks. Evaluate models independently on representative application data.
+Checksum verification establishes binary identity against the supplied
+reference. See the upstream model compatibility guidance above.
 
 Keep the repository's [LICENSE](LICENSE) and [NOTICE](NOTICE) with applicable
 distributions. Before downloading training treebanks or redistributing trained
@@ -204,7 +223,7 @@ Simply switch off a certain type, by setting the corresponding variable to false
 
 #### Selecting languages
 
-By default, treebanks of 36 supported languages are included in the `MODELS` variable of the script.
+By default, treebanks of 40 languages are included in the `MODELS` variable of the script.
 If only a smaller or different (sub-)set is required, this variable can simply be edited.
 The format must be followed: `<Language>|<2-digit-locale-code>|<UD treebank name>`, for example: `English|en|EWT` or `Swedish|sv|Talbanken`.
 
@@ -214,7 +233,9 @@ The format must be followed: `<Language>|<2-digit-locale-code>|<UD treebank name
                        
 #### Adjusting training parameters
 
-Once you're done with the preparations, check the `ud-train.conf` file. With this config file, you can adjust the number of threads used for certain training steps. 
+Once you're done with the preparations, check the `ud-train.conf` file. With this config file, you can adjust the number of threads used for certain training steps.
+To train several languages at the same time, set `CONCURRENCY` in `ud-train.sh` or in the environment, e.g. `CONCURRENCY=4 ./ud-train.sh`.
+Each running language needs its own heap and threads, so plan for `CONCURRENCY` times both. 
 Moreover, it is possible to adjust the number of iterations (default: 150) to achieve (slightly) better model performance.
 
 #### Executing 'ud-train.sh'
@@ -233,13 +254,26 @@ The script logs each training (and evaluation) step per selected language / tree
 #### Evaluating trained Models
 
 After a training step succeeds, a corresponding evaluation step is executed. If you want to skip it, set `EVAL_AFTER_TRAINING` to `false`.
-In case the evaluation is run, the resulting performance (accuracy) is written to files ending with `.eval`.                                                                                                                        
+In case the evaluation is run, the resulting performance (accuracy) is written to files ending with `.eval`.
+
+To compare two training runs, pass their ZIPs with eval and training logs, or two directories with `.eval` files, to `eval-diff.py`
+(Python 3). It prints a matrix per language and model type with the models that got better or worse, and those that are new or removed:
+
+```
+python3 eval-diff.py opennlp-training-eval-logs-1.3-2.5.4.zip opennlp-training-eval-logs-1.4-3.0.1.zip
+```
+
+With `--markdown`, the matrix is printed as a Markdown table; `--threshold` sets the smallest change that counts (default: 0.001).
 
 ### Adding new Models
 
 When adding new models to the `pom.xml`, ensure to add new models to the `expected-models.txt` file located in `opennlp-models-test`.
 In addition, make sure a sha256 hash is computed on each binary artifact. 
 The corresponding value must be set or updated correctly for each model type and language.                                       
+
+## Releasing
+
+The release process and the steps to verify a reproducible build are described in [RELEASING.md](RELEASING.md).
 
 ## Contributing
 

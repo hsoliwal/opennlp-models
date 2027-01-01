@@ -25,7 +25,7 @@ Published dependency consumers normally do not need to clone this repository.
 ## Focused packaging example
 
 With the Java and Maven versions required by the [root POM](../pom.xml), start in a
-new checkout. This repository has no Maven wrapper:
+new checkout. Use Maven 3.9.11 or newer and JDK 21 or newer:
 
 ```sh
 git clone https://github.com/hsoliwal/opennlp-models.git
@@ -37,14 +37,14 @@ mvn -version
 mvn -pl opennlp-models-tokenizer/opennlp-models-tokenizer-en -am package
 
 # Inspect the produced JAR's resource names
-jar tf opennlp-models-tokenizer/opennlp-models-tokenizer-en/target/opennlp-models-tokenizer-en-1.3.1-SNAPSHOT.jar
+jar tf opennlp-models-tokenizer/opennlp-models-tokenizer-en/target/opennlp-models-tokenizer-en-1.4.1-SNAPSHOT.jar
 ```
 
-The filename uses this checkout's `1.3.1-SNAPSHOT` version; adjust it if the root
+The filename uses this checkout's `1.4.1-SNAPSHOT` version; adjust it if the root
 POM changes. Look for the model resource declared by the selected leaf POM and its
 model metadata. Listing the JAR is an inspection step, not an accuracy evaluation.
 The focused command does not run the full model inventory check; use the README's
-full verification command and read its documented validator limitation.
+full verification command to check the entire expected inventory.
 
 ## Keep three version concepts separate
 
@@ -82,8 +82,8 @@ not establish that the required corpus files exist or that training will succeed
   alongside network/proxy access. Do not bypass the digest check to accept an unexpected binary.
 - **Expected/available-model mismatch:** compare the expected inventory with the
   intended artifacts and use a clean full reactor build. Old JARs from earlier builds
-  can affect the validator's recursive inventory. Its current early-return limitation
-  is explained in the README.
+  can affect the validator's recursive inventory. Check the model index and its
+  SHA-256 values for every generated model JAR.
 - **JAR command cannot find a file:** check that `package` succeeded, then use the
   selected module's `target` directory and the actual root-POM version.
 - **Training cannot find OpenNLP or a treebank:** check the working directory and
@@ -96,3 +96,29 @@ Follow the [contribution guide](../.github/CONTRIBUTING.md) and retain applicabl
 model/corpus attribution described by the README. Commands and paths here were
 checked against source; no build, model download, training, or evaluation was run
 for this documentation.
+
+## FAQ: reviewing a model inventory change
+
+**Why reuse the upstream implementation?** The older checker returned as soon as
+it encountered the first expected model. The current upstream checker validates
+every expected model and the contents of each model index. This fork preserves
+that upstream Java implementation unchanged.
+
+**How can we reproduce the inventory behavior without downloading models?**
+Use the [focused fixture](fork-model-inventory-check.py). In a disposable
+directory obtain the exact old and new ModelValidator.java files from the
+following source revisions.
+
+- Fork before convergence — `ef69628cd719c05154693820bf19770f87747c3b`.
+- Upstream donor — `4026c5d8f702803d01c0527786ab00e97171b9d3`.
+- File — `opennlp-models-test/src/main/java/org/apache/opennlp/ModelValidator.java`.
+
+```sh
+python3 -I -S -B docs/fork-model-inventory-check.py \
+ old/ModelValidator.java new/ModelValidator.java --java-home "$JAVA_HOME"
+```
+
+The script builds both implementations with JDK 21 in a temporary directory.
+It uses tiny synthetic resources and checks complete, incomplete and wrong-count
+inventories. It neither trains nor packages actual OpenNLP models. A production
+release still needs the full Maven reactor, license and model verification gates.

@@ -24,7 +24,7 @@ under the License.
     <parent>
         <groupId>org.apache.opennlp</groupId>
         <artifactId>opennlp-models-lemmatizer</artifactId>
-        <version>1.3.1-SNAPSHOT</version>
+        <version>1.4.1-SNAPSHOT</version>
     </parent>
 
     <name>Apache OpenNLP Models :: Lemmatizer :: Bulgarian</name>
@@ -33,10 +33,10 @@ under the License.
 
     <properties>
         <dist.base>${asf.dist.base}</dist.base>
-        <model.family>ud-models-1.3</model.family>
-        <model.name>opennlp-bg-ud-btb-lemmas-1.3-2.5.4.bin</model.name>
-        <model.version>2.5.4</model.version>
-        <model.sha256>52e3c216bee7b7366a9289c45aab7705db42b979464133b36e7af2d5cc7ce0c4</model.sha256>
+        <model.family>ud-models-1.4</model.family>
+        <model.name>opennlp-bg-ud-btb-lemmas-1.4-3.0.1.bin</model.name>
+        <model.version>3.0.1</model.version>
+        <model.sha256>54b9769eee8c338ef2ba61a4d6937c80e4a5c220dc3024eaa6157fd6f3f62fa0</model.sha256>
         <model.language>bg</model.language>
     </properties>
 
@@ -47,6 +47,7 @@ under the License.
                 <filtering>true</filtering>
                 <includes>
                     <include>**/model.properties</include>
+                    <include>META-INF/opennlp/models.properties</include>
                 </includes>
             </resource>
             <resource>
